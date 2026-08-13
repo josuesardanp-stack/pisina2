@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puerto Sopachuy | El Oasis de los Valles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0077b6;
+            --secondary: #00b4d8;
+            --accent: #90e0ef;
+            --dark: #03045e;
+            --light: #caf0f8;
+            --glow: #ff7b00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b1329;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(3, 4, 94, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .btn-reserve-nav {
+            background: linear-gradient(45deg, #00b4d8, #0077b6);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0,180,216,0.4);
+            transition: 0.3s;
+        }
+
+        .btn-reserve-nav:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10%;
+            background: linear-gradient(135deg, rgba(3,4,94,0.9), rgba(0,119,182,0.8)), url('WhatsApp Image 2026-08-13 at 15.27.36 (1).jpeg') no-repeat center center/cover;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #90e0ef, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #e0fbfc;
+        }
+
+        .pool-3d-container {
+            width: 400px;
+            height: 300px;
+            background: rgba(0, 180, 216, 0.15);
+            border: 3px solid var(--accent);
+            border-radius: 20px;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(15deg) rotateY(-25deg);
+            animation: floatPool 6s ease-in-out infinite;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 0 30px rgba(0,180,216,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pool-3d-inner {
+            text-align: center;
+            transform: translateZ(30px);
+        }
+
+        @keyframes floatPool {
+            0%, 100% { transform: rotateX(15deg) rotateY(-25deg) translateY(0px); }
+            50% { transform: rotateX(20deg) rotateY(-15deg) translateY(-15px); }
+        }
+
+        /* Gallery Sections */
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #a5c4d4;
+            margin-bottom: 50px;
+        }
+
+        .gallery-section {
+            padding: 100px 10%;
+            background: #060919;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card-photo {
+            background: #111b33;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: 0.4s;
+            border: 1px solid rgba(0,180,216,0.2);
+        }
+
+        .card-photo:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,180,216,0.3);
+            border-color: var(--secondary);
+        }
+
+        .card-photo img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .card-photo:hover img {
+            transform: scale(1.08);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .card-content p {
+            color: #b0c4de;
+            font-size: 0.95rem;
+        }
+
+        /* Specialized Amenities */
+        .amenities-container {
+            padding: 100px 10%;
+            background: radial-gradient(circle at center, #0f1c3f 0%, #060919 100%);
+        }
+
+        .amenity-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #111b33;
+            border-radius: 25px;
+            margin-bottom: 50px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            flex-wrap: wrap;
+        }
+
+        .amenity-card.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .amenity-img {
+            flex: 1;
+            min-width: 300px;
+            height: 350px;
+        }
+
+        .amenity-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .amenity-info {
+            flex: 1;
+            padding: 50px;
+            min-width: 300px;
+        }
+
+        .amenity-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .amenity-info p {
+            color: #c0d0e0;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .sauna-seco-bg {
+            background: linear-gradient(135deg, #2b1810, #3a220f, #1a0f08);
+            border: 2px solid #ff7b00;
+        }
+        
+        .coal-glow {
+            display: inline-block;
+            background: radial-gradient(circle, #ff4500, #300);
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: #ffda9f;
+            font-weight: 700;
+            box-shadow: 0 0 20px #ff4500;
+            margin-top: 10px;
+        }
+
+        /* Location Section */
+        .location-section {
+            padding: 100px 10%;
+            background: #03045e;
+            text-align: center;
+        }
+
+        .map-box {
+            margin-top: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            border: 3px solid var(--secondary);
+            background: #fff;
+        }
+
+        .map-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .map-info-card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .map-info-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        /* Booking Section */
+        .booking-section {
+            padding: 100px 10%;
+            background: linear-gradient(135deg, #060919, #0f1c3f);
+            text-align: center;
+        }
+
+        .booking-card {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(17, 27, 51, 0.9);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            border: 2px solid var(--secondary);
+        }
+
+        .phone-highlight {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 20px 0;
+            display: inline-block;
+        }
+
+        .btn-call {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25d366;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(37,211,102,0.4);
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-call:hover {
+            transform: scale(1.08);
+            background: #20ba5a;
+        }
+
+        footer {
+            background: #020314;
+            padding: 40px 10%;
+            text-align: center;
+            color: #8da4c4;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media(max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; justify-content: center; padding-top: 120px; }
+            .pool-3d-container { display: none; }
+            .hero-content h1 { font-size: 2.5rem; }
+            header { padding: 15px 20px; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            Puerto Sopachuy
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#experiencias">Experiencias</a></li>
+                <li><a href="#ubicacion">Ubicacion</a></li>
+            </ul>
+        </nav>
+        <a href="#contacto" class="btn-reserve-nav">Reservar</a>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>El Mejor Oasis de Descanso en Sopachuy</h1>
+            <p>Disfruta de piscinas cristalinas, saunas, jacuzzi y un ambiente fresco rodeado de la imponente naturaleza de los valles interandinos de Chuquisaca.</p>
+            <a href="#contacto" class="btn-reserve-nav" style="padding: 15px 35px; font-size: 1.1rem;">¡Agendar Cita Ahora!</a>
+        </div>
+        <div class="pool-3d-container">
+            <div class="pool-3d-inner">
+                <h3 style="margin-top: 15px; color: #fff; font-weight: 700;">Simulador 3D Puerto Sopachuy</h3>
+                <p style="font-size: 0.9rem; color: var(--accent);">Agua Temperada & Clima Fresco</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="galeria">
+        <h2 class="section-title">Nuestros Espacios y Momentos</h2>
+        <p class="section-subtitle">Explora cada rincón diseñado exclusivamente para que vivas los mejores momentos con familia y amigos.</p>
+        
+        <div class="gallery-grid">
+            <div class="card-photo">
+                <img src="WhatsApp Image 2026-08-13 at 15.27.36.jpeg" alt="El Gran Chapuzon">
+                <div class="card-content">
+                    <h3>El Gran Chapuzon</h3>
+                    <p>Nuestra amplia piscina principal con agua cristalina reflejando los cielos limpios y la cordillera de Sopachuy.</p>
+                </div>
+            </div>
+
+            <div class="card-photo">
+                <img src="WhatsApp Image 2026-08-13 at 15.27.37 (2).jpeg" alt="Rincon de Relax y Mate">
+                <div class="card-content">
+                    <h3>Rincon de Relax y Tradicion</h3>
+                    <p>Disfruta de un rico mate o café caliente al borde de la piscina mientras sientes la brisa fresca del valle.</p>
+                </div>
+            </div>
+
+            <div class="card-photo">
+                <img src="WhatsApp Image 2026-08-13 at 15.29.13.jpeg" alt="Sitio de Eventos">
+                <div class="card-content">
+                    <h3>Sitio de Eventos y Bodas</h3>
+                    <p>El escenario perfecto para matrimonios, celebraciones y eventos inolvidables rodeados de naturaleza.</p>
+                </div>
+            </div>
+
+            <div class="card-photo">
+                <img src="WhatsApp Image 2026-08-13 at 15.30.10.jpg" alt="Fogatero Estelar">
+                <div class="card-content">
+                    <h3>Fogatero Estelar</h3>
+                    <p>Espacios circulares de reunion disenados para compartir la musica, anecdotas y la calidez bajo las estrellas.</p>
+                </div>
+            </div>
+
+            <div class="card-photo">
+                <img src="WhatsApp Image 2026-08-13 at 16.02.12.jpeg" alt="Area Social Rustica">
+                <div class="card-content">
+                    <h3>Area Social y Comedor Rustico</h3>
+                    <p>Amplios espacios bajo techo con mesas de madera rústica ideales para compartir almuerzos y charlas inolvidables.</p>
+                </div>
+            </div>
+
+            <div class="card-photo">
+                <img src="WhatsApp Image 2026-08-13 at 15.27.37 (1).jpeg" alt="Mirador de Montana">
+                <div class="card-content">
+                    <h3>Mirador de Montana</h3>
+                    <p>Vistas panorámicas inigualables que conectan la tranquilidad de los valles con el confort moderno.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="amenities-container" id="experiencias">
+        <h2 class="section-title">Experiencias de Bienestar y Confort</h2>
+        <p class="section-subtitle">Cada actividad cuenta con su propia atmósfera personalizada al máximo nivel.</p>
+
+        <div class="amenity-card sauna-seco-bg">
+            <div class="amenity-info">
+                <h3>Sauna Seco Rustico</h3>
+                <p>Sumérgete en una experiencia de calor profundo con revestimiento de madera fina y acabados tradicionales. Siente el ambiente energizante con calor activo y maderos naturales.</p>
+                <div class="coal-glow">
+                    Carbón Encendido & Brasa Activa
+                </div>
+            </div>
+            <div class="amenity-img">
+                <img src="WhatsApp Image 2026-08-13 at 15.27.37 (3).jpeg" alt="Sauna Seco">
+            </div>
+        </div>
+
+        <div class="amenity-card reverse" style="background: linear-gradient(135deg, #0a2342, #10335e);">
+            <div class="amenity-info">
+                <h3>Sauna Humedo Revitalizante</h3>
+                <p>Un baño de vapor envolvente diseñado para liberar toxinas, relajar cada músculo del cuerpo y purificar la piel. Equipado con bancas ergonómicas y ducha superior para el contraste perfecto.</p>
+                <span style="color: var(--secondary); font-weight: 700;">Vapor Puro y Esencias Naturales</span>
+            </div>
+            <div class="amenity-img">
+                <img src="WhatsApp Image 2026-08-13 at 16.02.23.jpeg" alt="Sauna Humedo">
+            </div>
+        </div>
+
+        <div class="amenity-card" style="background: linear-gradient(135deg, #023e8a, #0077b6);">
+            <div class="amenity-info">
+                <h3>Jacuzzi de Hidromasaje</h3>
+                <p>Relájate al máximo en nuestro jacuzzi con chorros de agua a temperatura ideal y tina revestida en cerámica azul. Diseñado para ofrecerte el descanso supremo en Puerto Sopachuy.</p>
+                <span style="color: var(--accent); font-weight: 700;">Hidromasaje & Temperatura Cálida</span>
+            </div>
+            <div class="amenity-img">
+                <img src="WhatsApp Image 2026-08-13 at 16.02.21.jpeg" alt="Jacuzzi">
+            </div>
+        </div>
+    </section>
+
+    <section class="location-section" id="ubicacion">
+        <h2 class="section-title">¿Cómo Llegar a Puerto Sopachuy?</h2>
+        <p class="section-subtitle">Estamos ubicados en el corazón de la tierra del encanto, en el departamento de Chuquisaca.</p>
+
+        <div class="map-info-grid">
+            <div class="map-info-card">
+                <h3>Ubicación en Google Maps</h3>
+                <p>Nos encontramos en Sopachuy, Provincia Tomina, Chuquisaca, Bolivia. Acceso rápido y señalizado.</p>
+                <a href="https://maps.google.com/?q=Puerto+Sopachuy+Sopachuy" target="_blank" style="color: var(--secondary); font-weight: 700; text-decoration: none; display: inline-block; margin-top: 10px;">Ver en Google Maps</a>
+            </div>
+            <div class="map-info-card">
+                <h3>Ruta desde Sucre</h3>
+                <p>A una distancia aproximada de 197 km desde la ciudad de Sucre (aprox. 3 a 4 horas de viaje disfrutando de hermosos paisajes).</p>
+            </div>
+            <div class="map-info-card">
+                <h3>Horarios de Atendimiento</h3>
+                <p>Abierto todos los días de la semana para residentes y visitantes que buscan desconectarse y disfrutar.</p>
+            </div>
+        </div>
+
+        <div class="map-box">
+            <iframe width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" src="https://maps.google.com/maps?q=Sopachuy,+Bolivia&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+    </section>
+
+    <section class="booking-section" id="contacto">
+        <div class="booking-card">
+            <h2 style="font-size: 2.2rem; margin-bottom: 15px; color: var(--accent);">Reserva Tu Cita y Vive la Experiencia</h2>
+            <p style="color: #b0c4de; margin-bottom: 25px;">Llámanos o escríbenos directamente para asegurar tu espacio en el mejor lugar de descanso de los valles.</p>
+            
+            <div class="phone-highlight">
+                73469869
+            </div>
+            <br>
+            <a href="https://wa.me/59173469869?text=Hola,%20quiero%20reservar%20una%20cita%20en%20Puerto%20Sopachuy" target="_blank" class="btn-call">
+                Agendar por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Puerto Sopachuy. Todos los derechos reservados. Diseñado profesionalmente para el mejor oasis de los valles de Chuquisaca.</p>
+    </footer>
+
+</body>
+</html>
